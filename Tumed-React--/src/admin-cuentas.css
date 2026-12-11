@@ -1,0 +1,413 @@
+/* =========================================================
+   ADMINISTRADOR: cuentas, roles y aprobaciones
+   ========================================================= */
+
+.adm-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.adm-aviso {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #e6f7ee;
+  color: #0b6b40;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.adm-aviso-error {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.adm-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+.adm-section {
+  background: #fff;
+  border: 1px solid #dce6ec;
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.adm-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.adm-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.adm-tab {
+  border: 1px solid #d6e5ef;
+  background: #fff;
+  color: #455a64;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.adm-tab-active {
+  background: #1976a3;
+  border-color: #1976a3;
+  color: #fff;
+}
+
+.adm-search {
+  flex: 1;
+  min-width: 200px;
+  border: 1px solid #d6dee8;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+.adm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.adm-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px;
+  border: 1px solid #edf1f3;
+  border-radius: 12px;
+}
+
+.adm-card-icon {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #edf7fb;
+  font-size: 23px;
+}
+
+.adm-card-info {
+  flex: 1;
+  min-width: 200px;
+}
+
+.adm-card-info h3 {
+  color: #1976a3;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.adm-card-info p {
+  color: #78909c;
+  font-size: 12.5px;
+  margin-bottom: 2px;
+}
+
+.adm-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.adm-btn {
+  border: 1px solid #d6e5ef;
+  background: #fff;
+  color: #1976a3;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.adm-btn:hover:not(:disabled) {
+  background: #f1f8fc;
+}
+
+.adm-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.adm-btn-primary {
+  background: #1976a3;
+  border-color: #1976a3;
+  color: #fff;
+}
+
+.adm-btn-primary:hover:not(:disabled) {
+  background: #14658e;
+}
+
+.adm-btn-ok {
+  background: #12a15f;
+  border-color: #12a15f;
+  color: #fff;
+}
+
+.adm-btn-ok:hover:not(:disabled) {
+  background: #0e8a50;
+}
+
+.adm-btn-danger {
+  background: #fff;
+  border-color: #f0c3c3;
+  color: #c62828;
+}
+
+.adm-btn-danger:hover:not(:disabled) {
+  background: #fdecec;
+}
+
+.adm-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.adm-badge-activa {
+  background: #e6f7ee;
+  color: #0b6b40;
+}
+
+.adm-badge-pendiente {
+  background: #fff4dc;
+  color: #8a5b00;
+}
+
+.adm-badge-rechazada {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.adm-badge-rol {
+  background: #edf4fb;
+  color: #1a5aa3;
+}
+
+.adm-empty {
+  padding: 30px 10px;
+  text-align: center;
+  color: #78909c;
+  font-size: 14px;
+}
+
+/* Tabla de roles */
+.adm-table-wrap {
+  overflow-x: auto;
+}
+
+.adm-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.adm-table th,
+.adm-table td {
+  padding: 13px 12px;
+  text-align: left;
+  border-bottom: 1px solid #edf1f3;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.adm-table th {
+  color: #607d8b;
+  background: #f7fafc;
+}
+
+.adm-select {
+  border: 1px solid #d6dee8;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  background: #fff;
+}
+
+.adm-note {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f3f8fc;
+  color: #456;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* Modal */
+.adm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 35, 55, 0.5);
+}
+
+.adm-modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.adm-modal h3 {
+  color: #1976a3;
+  margin-bottom: 16px;
+}
+
+.adm-dl {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 10px 12px;
+  font-size: 14px;
+}
+
+.adm-dl dt {
+  color: #78909c;
+}
+
+.adm-dl dd {
+  color: #263238;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.adm-form {
+  display: grid;
+  gap: 14px;
+}
+
+.adm-form label {
+  display: grid;
+  gap: 6px;
+  color: #37474f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.adm-form input,
+.adm-form textarea {
+  border: 1px solid #d6dee8;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 400;
+  font-family: inherit;
+}
+
+.adm-form textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.adm-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* Aprobaciones / RUES */
+.adm-review {
+  display: grid;
+  gap: 16px;
+}
+
+.adm-review-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.adm-review-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.adm-rues-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.adm-rues-frame {
+  width: 100%;
+  height: 520px;
+  border: 1px solid #dce6ec;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.adm-link-btn {
+  display: inline-block;
+  border: 1px solid #1976a3;
+  background: #fff;
+  color: #1976a3;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.adm-badge-count {
+  display: inline-block;
+  min-width: 20px;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #e53935;
+  color: #fff;
+  font-size: 11px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .adm-review-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .adm-dl {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Ajustes de legibilidad */
+.adm-summary .admin-summary-card div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.adm-dl dd .adm-badge {
+  white-space: normal;
+}

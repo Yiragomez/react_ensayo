@@ -1,0 +1,1 @@
+export { DashboardAdministrador } from "../DashboardAdministrador";

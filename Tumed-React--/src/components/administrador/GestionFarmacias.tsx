@@ -1,0 +1,1 @@
+export { GestionFarmacias } from "../GestionFarmacias";
