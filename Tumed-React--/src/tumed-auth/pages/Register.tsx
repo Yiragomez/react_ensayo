@@ -11,6 +11,7 @@ import {
   UserPlusIcon,
 } from "../components/Icons";
 import PasswordInput from "../components/PasswordInput";
+import { localidadesBogota } from "../../data/localidadesBogota";
 
 type Role = "usuario" | "farmacia";
 
@@ -46,6 +47,7 @@ export type DatosRegistroForm = {
   password: string;
   phone: string;
   location: string;
+  localidad: string;
 };
 
 type Props = {
@@ -58,6 +60,7 @@ export default function Register({ onGoLogin, onRegister }: Props) {
   const [role, setRole] = useState<Role>("usuario");
   const [form, setForm] = useState<RegisterForm>(initialForm);
   const [error, setError] = useState("");
+  const [localidad, setLocalidad] = useState("");
 
   const isPharmacy = role === "farmacia";
 
@@ -81,8 +84,12 @@ export default function Register({ onGoLogin, onRegister }: Props) {
       setError("Debes aceptar los términos y condiciones.");
       return;
     }
+    if (isPharmacy && !localidad) {
+  setError("Selecciona la localidad de la farmacia.");
+  return;
+}
     const { name, email, password, phone, location } = form;
-    const mensaje = onRegister?.({ role, name, email, password, phone, location });
+    const mensaje = onRegister?.({ role, name, email, password, phone, location, localidad });
     if (mensaje) setError(mensaje);
   };
 
@@ -178,6 +185,26 @@ export default function Register({ onGoLogin, onRegister }: Props) {
             required={isPharmacy}
           />
         </label>
+                {isPharmacy && (
+          <label className="field">
+            <PinIcon className="field-icon" />
+            <select
+              value={localidad}
+              onChange={(e) => {
+                setLocalidad(e.target.value);
+                setError("");
+              }}
+              required
+            >
+              <option value="">Localidad de la farmacia</option>
+              {localidadesBogota.map((l) => (
+                <option key={l} value={l}>
+                  {l}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
 
         <label className="check check-terms">
           <input type="checkbox" name="terms" checked={form.terms} onChange={handleChange} />

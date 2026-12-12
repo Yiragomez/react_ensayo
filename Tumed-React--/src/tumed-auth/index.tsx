@@ -36,7 +36,9 @@ export function Login() {
       correo: data.email,
       password: data.password,
       telefono: data.phone,
-      ubicacion: data.location,
+      ubicacion: data.localidad
+        ? `${data.location}, ${data.localidad}, Bogotá`
+        : data.location,
       rol: ROL_CONTEXTO[data.role] as "cliente" | "farmacia",
     });
 
