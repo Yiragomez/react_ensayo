@@ -1,11 +1,6 @@
-import { useProyecto } from "../../context/ProyectoContext";
+import { SelectorLocalidad } from "./SelectorLocalidad";
 
 export function Ubicacion() {
-  const {
-    ubicacion,
-    setUbicacion,
-  } = useProyecto();
-
   return (
     <div className="location-card">
 
@@ -19,12 +14,8 @@ export function Ubicacion() {
           Tu ubicación
         </span>
 
-        <input
-          type="text"
-          value={ubicacion}
-          onChange={(e) => setUbicacion(e.target.value)}
-          placeholder="Ingresa tu ubicación"
-        />
+        {/* Al enfocar muestra todas las localidades de Bogotá */}
+        <SelectorLocalidad />
 
       </div>
 

@@ -1,27 +1,64 @@
+import { useEffect } from "react";
 import { useProyecto } from "../../context/ProyectoContext";
+import { LogoTumed } from "./LogoTumed";
 import "../../admin-cuentas.css";
 
 interface SidebarProps {
   vista: string;
   cambiarVista: (vista: string) => void;
+  /** Menú desplegable: abierto o cerrado. */
+  abierto?: boolean;
+  cerrar?: () => void;
 }
 
 export function Sidebar({
   vista,
   cambiarVista,
+  abierto = false,
+  cerrar,
 }: SidebarProps) {
-  const { usuario, cuentas } = useProyecto();
+  const { usuario, cuentas, logout } = useProyecto();
+
+  // Esc cierra el menú (accesibilidad por teclado)
+  useEffect(() => {
+    if (!abierto || !cerrar) {
+      return;
+    }
+
+    const alPresionar = (evento: KeyboardEvent) => {
+      if (evento.key === "Escape") {
+        cerrar();
+      }
+    };
+
+    document.addEventListener("keydown", alPresionar);
+    return () => document.removeEventListener("keydown", alPresionar);
+  }, [abierto, cerrar]);
 
   const farmaciasPendientes = cuentas.filter(
     (cuenta) => cuenta.rol === "farmacia" && cuenta.estado === "pendiente"
   ).length;
 
   return (
-    <aside className="sidebar">
+    <>
+    {/* FONDO OSCURO: al tocarlo se cierra el menú */}
+    <div
+      className={abierto ? "sidebar-overlay is-open" : "sidebar-overlay"}
+      onClick={cerrar}
+      aria-hidden="true"
+    />
 
-      {/* TITULO DEL MENÚ */}
+    <aside
+      id="menu-principal"
+      className={abierto ? "sidebar sidebar-drawer is-open" : "sidebar sidebar-drawer"}
+      aria-label="Menú principal"
+      // inert: cerrado no se puede enfocar con el teclado
+      inert={!abierto}
+    >
+
+      {/* LOGO Y TITULO DEL MENÚ */}
       <div className="sidebar-title">
-        <span>☰</span>
+        <LogoTumed tamano={96} />
         <strong>Menú</strong>
       </div>
 
@@ -290,6 +327,16 @@ export function Sidebar({
         </>
       )}
 
+      {/* CERRAR SESIÓN */}
+      <button
+        type="button"
+        className="sidebar-logout"
+        onClick={logout}
+      >
+        🚪 Cerrar sesión
+      </button>
+
     </aside>
+    </>
   );
 }

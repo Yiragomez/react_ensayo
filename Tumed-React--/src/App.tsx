@@ -47,6 +47,7 @@ function App() {
       : "inicio";
 
   const [vista, setVista] = useState(vistaInicial);
+  const [menuAbierto, setMenuAbierto] = useState(false);
   const previousSelection = useRef<typeof medicamentoSeleccionado>(null);
 
   useEffect(() => {
@@ -88,6 +89,7 @@ function App() {
    */
   const cambiarVista = (nuevaVista: string) => {
     setVista(nuevaVista);
+    setMenuAbierto(false); // el menú desplegable se cierra al elegir una opción
   };
 
   /*
@@ -102,7 +104,7 @@ function App() {
     if (usuario?.rol === "cliente") {
 
       if (vista === "inicio") {
-        return <InicioUsuario />;
+        return <InicioUsuario cambiarVista={cambiarVista} />;
       }
 
       if (vista === "buscar") {
@@ -147,7 +149,7 @@ function App() {
        * SI NO EXISTE LA VISTA,
        * VOLVEMOS AL INICIO
        */
-      return <InicioUsuario />;
+      return <InicioUsuario cambiarVista={cambiarVista} />;
     }
 
     /* ========================= */
@@ -238,7 +240,11 @@ function App() {
     <div className="app">
 
       {/* HEADER */}
-      <Header cambiarVista={cambiarVista} />
+      <Header
+        cambiarVista={cambiarVista}
+        menuAbierto={menuAbierto}
+        alternarMenu={() => setMenuAbierto((abierto) => !abierto)}
+      />
 
       {/* ESTRUCTURA PRINCIPAL */}
       <div className="app-body">
@@ -247,6 +253,8 @@ function App() {
         <Sidebar
           vista={vista}
           cambiarVista={cambiarVista}
+          abierto={menuAbierto}
+          cerrar={() => setMenuAbierto(false)}
         />
 
         {/* CONTENIDO */}
