@@ -1,4 +1,4 @@
-import { useProyecto } from "../context/ProyectoContext";
+import { useProyecto } from "../../context/ProyectoContext";
 
 export function Notificaciones() {
   const { notificaciones } = useProyecto();

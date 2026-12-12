@@ -13,7 +13,7 @@ import { DetalleMedicamento } from "./components/usuario/DetalleMedicamento";
 import { PerfilUsuario } from "./components/usuario/PerfilUsuario";
 import { Ofertas } from "./components/usuario/Ofertas";
 import { Contacto } from "./components/usuario/Contacto";
-import { Notificaciones } from "./components/Notificaciones";
+import { Notificaciones } from "./components/comun/Notificaciones";
 
 import { DashboardFarmacia } from "./components/farmacia/DashboardFarmacia";
 import { InventarioFarmacia } from "./components/farmacia/InventarioFarmacia";

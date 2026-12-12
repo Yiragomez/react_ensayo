@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useProyecto } from "../context/ProyectoContext";
+import { useProyecto } from "../../context/ProyectoContext";
 
 type RolLogin = "cliente" | "farmacia" | "administrador";
 
